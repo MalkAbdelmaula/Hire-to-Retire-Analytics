@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "970abb2d3bcb1df6b14f",
+  "position": {
+    "x": 653.33333333333337,
+    "y": 195,
+    "z": 6000,
+    "height": 323.33333333333337,
+    "width": 591.66666666666674,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold dim_employee"
+                    }
+                  },
+                  "Property": "manager_id"
+                }
+              },
+              "queryRef": "gold dim_employee.manager_id",
+              "nativeQueryRef": "manager_id",
+              "active": true
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold dim_employee"
+                    }
+                  },
+                  "Property": "is_bad_manager"
+                }
+              },
+              "queryRef": "gold dim_employee.is_bad_manager",
+              "nativeQueryRef": "is_bad_manager"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures_"
+                    }
+                  },
+                  "Property": "Avg Team Productivity"
+                }
+              },
+              "queryRef": "Measures_.Avg Team Productivity",
+              "nativeQueryRef": "Avg Team Productivity",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures_"
+                    }
+                  },
+                  "Property": "Avg Attrition Risk"
+                }
+              },
+              "queryRef": "Measures_.Avg Attrition Risk",
+              "nativeQueryRef": "Avg Attrition Risk"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Manager Productivity vs Attrition Risk'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

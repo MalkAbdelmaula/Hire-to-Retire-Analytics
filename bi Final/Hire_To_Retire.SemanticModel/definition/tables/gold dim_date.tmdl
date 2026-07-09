@@ -1,0 +1,80 @@
+table 'gold dim_date'
+	lineageTag: 2fb50ea1-8c81-4969-8b71-f2443777e5ce
+	dataCategory: Time
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d6f3bee4-efaf-4cd5-9c49-8eceee865b60
+		summarizeBy: none
+		sourceColumn: date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b53d315d-649a-41ff-b18d-2064a32e3230
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month
+		dataType: int64
+		formatString: 0
+		lineageTag: 95e89c53-063a-437b-835d-9cc1340a6af3
+		summarizeBy: sum
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c048482-9bc0-4782-a360-2d8a6824a003
+		summarizeBy: sum
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: 7c9648d0-aed2-488b-a19d-6a3726cdc8b8
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 26c336ff-2c8b-49bf-9663-8e36389bc300
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'gold dim_date' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("HABIBAS-PC\SQLEXPRESS", "Hire_to_retire_DWH"),
+				    gold_dim_date = Source{[Schema="gold",Item="dim_date"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(gold_dim_date,{"meta_created_at"}),
+				    #"Inserted Date" = Table.AddColumn(#"Removed Columns", "Date", each Date.From(Text.From([date_key], "en-US")), type date)
+				in
+				    #"Inserted Date"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

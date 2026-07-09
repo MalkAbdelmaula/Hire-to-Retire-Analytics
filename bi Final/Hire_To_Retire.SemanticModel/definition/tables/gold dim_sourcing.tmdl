@@ -1,0 +1,43 @@
+table 'gold dim_sourcing'
+	lineageTag: 75cf0ff8-da0b-4178-8e3f-f0f5191c1ab4
+
+	column sourcing_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: e277d9d3-9745-4afc-a3a6-bf7d73ee6bf6
+		summarizeBy: none
+		sourceColumn: sourcing_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column sourcing_channel
+		dataType: string
+		lineageTag: bd787916-d6d2-4b59-bdf4-eb2d2d874142
+		summarizeBy: none
+		sourceColumn: sourcing_channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column sourcing_cost
+		dataType: double
+		lineageTag: 554e357d-9628-464f-b625-4691977db1b6
+		summarizeBy: sum
+		sourceColumn: sourcing_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold dim_sourcing' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("HABIBAS-PC\SQLEXPRESS", "Hire_to_retire_DWH"),
+				    gold_dim_sourcing = Source{[Schema="gold",Item="dim_sourcing"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(gold_dim_sourcing,{"meta_created_at"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

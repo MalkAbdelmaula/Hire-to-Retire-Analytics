@@ -1,0 +1,92 @@
+table 'gold dim_employee'
+	lineageTag: 4b58c63d-d7fb-4968-bcc8-aea951838cad
+
+	column employee_key
+		dataType: string
+		isKey
+		lineageTag: 3b66305d-77a0-4d98-b3ba-fb4e97c0899d
+		summarizeBy: none
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 8845aa09-b169-44d8-914c-21536279c154
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column ethnicity
+		dataType: string
+		lineageTag: 8548f508-7cac-4afe-a014-d38eb67f3e18
+		summarizeBy: none
+		sourceColumn: ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: 0b2fe6b6-fafa-4e8b-9038-69a6f6404bc2
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column education_level
+		dataType: string
+		lineageTag: 7387e1f1-202b-4047-b5c8-1e82b6b2e6ae
+		summarizeBy: none
+		sourceColumn: education_level
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_salary
+		dataType: double
+		lineageTag: 3e3f8555-1df4-41c2-a091-df91d952d380
+		summarizeBy: sum
+		sourceColumn: base_salary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_bad_manager
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 02f6a5e5-dfeb-4b1b-b2ca-785bbb3e7aac
+		summarizeBy: none
+		sourceColumn: is_bad_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_biased_manager
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: bf0656da-4d0a-43a3-bc5e-fbaef4b0ba3c
+		summarizeBy: none
+		sourceColumn: is_biased_manager
+
+		annotation SummarizationSetBy = Automatic
+
+	column manager_id
+		dataType: string
+		lineageTag: a7de3a1e-2324-4273-bcad-93c53ce467a9
+		summarizeBy: none
+		sourceColumn: manager_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_employee' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("HABIBAS-PC\SQLEXPRESS", "Hire_to_retire_DWH"),
+				    gold_dim_employee = Source{[Schema="gold",Item="dim_employee"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(gold_dim_employee,{"meta_created_at"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,456 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 712.65502694089048,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_candidate",
+          "nodeLineageTag": "486b31fa-129a-4154-ad11-0df684aad336",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_date",
+          "nodeLineageTag": "2fb50ea1-8c81-4969-8b71-f2443777e5ce",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 470.49014409815868,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_employee",
+          "nodeLineageTag": "4b58c63d-d7fb-4968-bcc8-aea951838cad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1192.9461313311601,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_exit_reason",
+          "nodeLineageTag": "d4c7d5bd-8d96-46a3-a869-f882fdca9408",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 240.18751673190036,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_job",
+          "nodeLineageTag": "82067e8b-da3f-48f9-be87-8d7e94d8316a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 949.07257285798687,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_sourcing",
+          "nodeLineageTag": "75cf0ff8-da0b-4178-8e3f-f0f5191c1ab4",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 47.8753423486975,
+            "y": 508.77276800724758
+          },
+          "nodeIndex": "gold employee_performance",
+          "nodeLineageTag": "3de87319-41f3-465f-8ae6-dd3d6fdffb15",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 373.21028136280881,
+            "y": 526.90545975048144
+          },
+          "nodeIndex": "gold fact_recruitment",
+          "nodeLineageTag": "47c88dd4-8b71-47d4-adf1-4dbb1775b14e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 788.53943012339744,
+            "y": 518.30991360998564
+          },
+          "nodeIndex": "gold fact_retention",
+          "nodeLineageTag": "dc0f381e-6a53-43d5-a0f3-6957fc6f539c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1567.8617556813847,
+            "y": 694.20094679568206
+          },
+          "nodeIndex": "Measures_",
+          "nodeLineageTag": "4a4f29f7-408c-4399-abad-0f387bc27027",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 2327.6921462755126,
+            "y": 322.58451551150483
+          },
+          "nodeIndex": "best channel for",
+          "nodeLineageTag": "17ab538a-8cd2-4a76-8b82-66dbd2b99290",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 2611.6921462755126,
+            "y": 323.10047339784103
+          },
+          "nodeIndex": "HR-promotion effect",
+          "nodeLineageTag": "bf3be780-cd8a-4372-b80d-d7b8d17cd77f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2895.6921462755126,
+            "y": 323.10047339784103
+          },
+          "nodeIndex": "bias",
+          "nodeLineageTag": "92816f0d-0c22-46dc-9156-e34cc82fd645",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3179.6921462755126,
+            "y": 299.10047339784103
+          },
+          "nodeIndex": "Manager Risk Level",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 37.86039649701263,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1320.2466479999973,
+            "y": 511.43585499999875
+          },
+          "nodeIndex": "gold fact_recruitment",
+          "nodeLineageTag": "47c88dd4-8b71-47d4-adf1-4dbb1775b14e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 547.00000000000011,
+            "y": 8.0000000000000284
+          },
+          "nodeIndex": "gold dim_candidate",
+          "nodeLineageTag": "486b31fa-129a-4154-ad11-0df684aad336",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 799.99999999999932,
+            "y": 11.000000000001023
+          },
+          "nodeIndex": "gold dim_date",
+          "nodeLineageTag": "2fb50ea1-8c81-4969-8b71-f2443777e5ce",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_employee",
+          "nodeLineageTag": "4b58c63d-d7fb-4968-bcc8-aea951838cad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 276.99999999999864,
+            "y": 10.999999999999716
+          },
+          "nodeIndex": "gold dim_job",
+          "nodeLineageTag": "82067e8b-da3f-48f9-be87-8d7e94d8316a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 1053.4073829999966,
+            "y": 19.509269999999646
+          },
+          "nodeIndex": "gold dim_sourcing",
+          "nodeLineageTag": "75cf0ff8-da0b-4178-8e3f-f0f5191c1ab4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Recruitment",
+      "zoomValue": 56.4473930053779,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 740,
+            "y": 498
+          },
+          "nodeIndex": "gold employee_performance",
+          "nodeLineageTag": "3de87319-41f3-465f-8ae6-dd3d6fdffb15",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": -57,
+            "y": -43
+          },
+          "nodeIndex": "gold dim_job",
+          "nodeLineageTag": "82067e8b-da3f-48f9-be87-8d7e94d8316a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 253,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_employee",
+          "nodeLineageTag": "4b58c63d-d7fb-4968-bcc8-aea951838cad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 530,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_date",
+          "nodeLineageTag": "2fb50ea1-8c81-4969-8b71-f2443777e5ce",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 811.36422933058589,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_sourcing",
+          "nodeLineageTag": "75cf0ff8-da0b-4178-8e3f-f0f5191c1ab4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "employee performance",
+      "zoomValue": 40.052554724883258,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 3,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1044.7262867845373,
+            "y": 376.60037767728232
+          },
+          "nodeIndex": "gold fact_retention",
+          "nodeLineageTag": "dc0f381e-6a53-43d5-a0f3-6957fc6f539c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 544.41960069209154,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_job",
+          "nodeLineageTag": "82067e8b-da3f-48f9-be87-8d7e94d8316a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 3.9450695702325493
+          },
+          "nodeIndex": "gold dim_employee",
+          "nodeLineageTag": "4b58c63d-d7fb-4968-bcc8-aea951838cad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 274.79019965395406,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_exit_reason",
+          "nodeLineageTag": "d4c7d5bd-8d96-46a3-a869-f882fdca9408",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 814.17801478123954,
+            "y": 0
+          },
+          "nodeIndex": "gold dim_date",
+          "nodeLineageTag": "2fb50ea1-8c81-4969-8b71-f2443777e5ce",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        }
+      ],
+      "name": "retention",
+      "zoomValue": 50.346892102823226,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": true,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,1283 @@
+table Measures_
+	lineageTag: 4a4f29f7-408c-4399-abad-0f387bc27027
+
+	measure 'Total Acquisition Cost' =
+			
+			SUM('gold fact_recruitment'[total_acquisition_cost])
+		displayFolder: CFO
+		lineageTag: edecff60-8c19-4302-a23e-d11914a1b4e5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Salary Cost' =
+			
+			SUM('gold dim_employee'[base_salary])
+		displayFolder: CFO
+		lineageTag: a39e5ad2-b038-428b-9957-ed6f5c6af7dd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Employee Cost' =
+			
+			[Total Acquisition Cost]
+			+
+			[Total Salary Cost]
+		displayFolder: CFO
+		lineageTag: 260297f2-235e-4aa4-946d-754b346330d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Performance Value' =
+			
+			SUM('gold employee_performance'[kpi_achievement])
+			+
+			SUM('gold employee_performance'[quality_of_work])
+			+
+			SUM('gold employee_performance'[skill_acquisition_score])
+		displayFolder: CFO
+		lineageTag: 33f85c8f-d137-4dfb-bcd9-62ecaf252201
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Performance Score' =
+			
+			AVERAGE('gold employee_performance'[kpi_achievement]) * 0.5
+			+
+			AVERAGE('gold employee_performance'[quality_of_work]) * 0.3
+			+
+			AVERAGE('gold employee_performance'[skill_acquisition_score]) * 0.2
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CFO
+		lineageTag: 8f2e3c10-7def-4f26-b16a-540e84b1ee87
+
+	measure 'Employee ROI' =
+			
+			DIVIDE(
+			    [Performance Value],
+			    [Total Employee Cost]
+			)
+		formatString: 0.000%;-0.000%;0.000%
+		displayFolder: CFO
+		lineageTag: 9d06d331-9451-4aed-87d8-c02c2948701f
+
+	measure 'Channel Cost' =
+			
+			SUM('gold fact_recruitment'[total_acquisition_cost])
+		displayFolder: CFO
+		lineageTag: ca2f2e5e-87de-4a41-8e14-f01c0dbf6cec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Employees Hired' =
+			
+			DISTINCTCOUNT('gold fact_recruitment'[employee_key])
+		formatString: 0
+		displayFolder: CFO
+		lineageTag: 4a68c9da-f7d6-496b-b645-ecf2f3b83cb3
+
+	measure 'Top Performer Attrition Cost' =
+			
+			CALCULATE(
+			    SUM('gold fact_retention'[final_salary]),
+			    FILTER(
+			        'gold dim_employee',
+			        CALCULATE(SUM('gold employee_performance'[kpi_achievement])) >= 85
+			    )
+			)
+		displayFolder: CFO
+		lineageTag: f3c4b4f0-689b-495a-a290-0080ee45ddb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Low Performer Attrition Cost' =
+			
+			CALCULATE(
+			    SUM('gold fact_retention'[final_salary]),
+			    FILTER(
+			        'gold employee_performance',
+			        'gold employee_performance'[kpi_achievement] < 60
+			    )
+			)
+		displayFolder: CFO
+		lineageTag: 0741637c-5eb2-410f-b56d-7cc18337095d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attrition Cost Difference' =
+			
+			[Top Performer Attrition Cost]
+			-
+			[Low Performer Attrition Cost]
+		displayFolder: CFO
+		lineageTag: c33f06c5-c2c1-44bc-b39b-e596182e29e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Salary' =
+			
+			AVERAGE('gold dim_employee'[base_salary])
+		displayFolder: CFO
+		lineageTag: 502b6074-8173-4981-aeaa-b71d29adf1d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Avg_kpi_achievement = AVERAGE('gold employee_performance'[kpi_achievement])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CFO
+		lineageTag: 4b791d8f-7325-436d-8420-667626b743ef
+
+	measure 'Average Quality' =
+			
+			AVERAGE('gold employee_performance'[quality_of_work])
+		displayFolder: CFO
+		lineageTag: a776bce2-c2fd-48c2-9e5c-ca841be5c16f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Composite Performance' =
+			
+			AVERAGE('gold employee_performance'[kpi_achievement]) * 0.6
+			+
+			AVERAGE('gold employee_performance'[quality_of_work]) * 0.4
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CFO
+		lineageTag: a858ca40-d185-478e-8dc4-b5309f112466
+
+	measure 'Salary Per Performance Point' =
+			
+			DIVIDE(
+			    [Average Salary],
+			    [Composite Performance]
+			)
+		displayFolder: CFO
+		lineageTag: a92c2642-177c-4213-a9f0-61e7cc166fcc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Salary Growth %' =
+			
+			AVERAGEX(
+			    'gold fact_retention',
+			    DIVIDE(
+			        'gold fact_retention'[final_salary] - RELATED('gold dim_employee'[base_salary]),
+			        RELATED('gold dim_employee'[base_salary])
+			    )
+			)
+		displayFolder: CFO
+		lineageTag: 733fde04-760d-4218-9fc6-b495f1fd3796
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Tenure' =
+			
+			AVERAGE('gold fact_retention'[total_tenure_months])
+		formatString: 0
+		displayFolder: CFO
+		lineageTag: 24203452-3a98-4d85-b4b9-032d2a41ec94
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Avg Pulse Score' =
+			
+			AVERAGE('gold employee_performance'[monthly_pulse_score])
+		formatString: 0.00
+		displayFolder: CFO
+		lineageTag: 48d36e9e-df1b-4f42-963e-3a0c16e9cd44
+
+	measure 'Salary Ratio' =
+			
+			DIVIDE(
+			    AVERAGE('gold dim_employee'[base_salary]),
+			    CALCULATE(
+			        AVERAGE('gold dim_employee'[base_salary]),
+			        ALL('gold dim_employee')
+			    )
+			)
+		displayFolder: CFO
+		lineageTag: 1ef6fe17-9c37-4e6f-a1ba-2245820d7df1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Attrition Risk' =
+			
+			AVERAGE('gold fact_retention'[attrition_risk_score])
+		displayFolder: CFO
+		lineageTag: a96257f2-b432-43e8-863b-4c43751d27c2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recruitment Cost' =
+			
+			SUM('gold fact_recruitment'[total_acquisition_cost])
+		displayFolder: CFO
+		lineageTag: a305b6ee-82c1-437a-b8f9-9d3ac4926e30
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Vacancy Cost' =
+			
+			SUM('gold fact_recruitment'[cost_of_vacancy])
+		displayFolder: CFO
+		lineageTag: 87c266a6-57c3-41d8-af6d-4de0bd56bd6e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Poor Hire Cost' =
+			
+			CALCULATE(
+			    SUM('gold fact_recruitment'[total_acquisition_cost]),
+			    'gold fact_recruitment'[true_lqi] < 60
+			)
+		displayFolder: CFO
+		lineageTag: 40eadfd9-e557-4e62-a0f1-acd5719356f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attrition Leakage' =
+			
+			CALCULATE(
+			    SUM('gold fact_retention'[final_salary]),
+			    'gold fact_retention'[employment_status] = "Terminated"
+			)
+		displayFolder: CFO
+		lineageTag: b843cf98-c17e-42c3-b415-f14968882ab6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Leakage' =
+			
+			[Vacancy Cost]
+			+
+			[Poor Hire Cost]
+			+
+			[Attrition Leakage]
+		displayFolder: CFO
+		lineageTag: c38c0766-2909-400c-aa32-3123a0bd652e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average True LQI' =
+			
+			AVERAGE('gold fact_recruitment'[true_lqi])
+		displayFolder: CFO
+		lineageTag: 575e0d86-752a-4160-8ef2-77d921f3fb67
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Bias Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold fact_recruitment'),
+			        'gold fact_recruitment'[bias_flag] = TRUE()
+			    ),
+			    COUNTROWS('gold fact_recruitment')
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CFO
+		lineageTag: db7442c5-49a5-4ba6-9d15-359b956e0032
+
+	measure 'Promotion Efficiency' =
+			
+			DIVIDE(
+			    AVERAGE('gold fact_retention'[avg_kpi_career]),
+			    AVERAGE('gold fact_retention'[promotion_count])
+			)
+		displayFolder: CFO
+		lineageTag: fbcb167f-d610-4e83-b50a-c491f5b59ea4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'High Risk Employees' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('gold fact_retention'[employee_key]),
+			    'gold fact_retention'[attrition_risk_score] >= 80
+			)
+		formatString: 0
+		displayFolder: CFO
+		lineageTag: f264b6bd-7b86-4a42-b696-dafe65bbe66a
+
+	measure 'Average Performance' =
+			
+			AVERAGE('gold employee_performance'[kpi_achievement])
+			+
+			AVERAGE('gold employee_performance'[quality_of_work])
+			+
+			AVERAGE('gold employee_performance'[skill_acquisition_score])
+		displayFolder: CFO
+		lineageTag: bb91c0b4-bd93-4350-b7a3-b52388f1663e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Employee Cost' =
+			
+			DIVIDE(
+			    [Total Employee Cost],
+			    DISTINCTCOUNT('gold dim_employee'[employee_key])
+			)
+		displayFolder: CFO
+		lineageTag: 214aaea5-6f49-45e9-a039-4b8280c11715
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'ROI Index' =
+			
+			DIVIDE(
+			    [Average Performance],
+			    [Average Employee Cost]
+			)
+		displayFolder: CFO
+		lineageTag: bf64e8b5-3e33-4a1d-a1e8-740bde5fb002
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Early Attrition Financial Waste' =
+			
+			CALCULATE(
+			    [Poor Hire Cost] + [Vacancy Cost],
+			    FILTER(
+			        'gold dim_employee',
+			        [Early_Attrition_Count] > 0
+			    )
+			)
+		displayFolder: CFO
+		lineageTag: 30f87944-e75e-416e-90b8-50e13433f908
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Early Attrition Waste (Last 3 Months)' =
+			
+			CALCULATE(
+			    [Early Attrition Financial Waste],
+			    DATESINPERIOD(
+			        'gold dim_date'[Date],
+			        MAX('gold dim_date'[Date]),
+			        -3,
+			        MONTH
+			    )
+			)
+		displayFolder: CFO
+		lineageTag: 15963575-bd19-49b0-a8e1-98218c8c5067
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Attrition Risk Liability' =
+			
+			CALCULATE(
+			    SUM('gold fact_retention'[final_salary]) * 1.5,
+			    FILTER(
+			        'gold dim_employee',
+			        [High Risk Employees] > 0
+			    )
+			)
+		displayFolder: CFO
+		lineageTag: 04465145-7de0-4475-9f31-66125df392ca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Average_LQI = AVERAGE('gold fact_recruitment'[lqi])
+		displayFolder: CEO
+		lineageTag: 72172f74-a343-4139-b28c-747d2baa00b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Average_True_LQI = ```
+			AVERAGE('gold fact_recruitment'[true_lqi]) 
+			```
+		displayFolder: CEO
+		lineageTag: ab8bf304-25c4-4172-ad88-0039ac38f2f5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Avg_Pulse_Score_Active = ```
+			
+			VAR ActiveEmployees = 
+			    CALCULATETABLE(
+			        VALUES('gold fact_retention'[employee_key]),
+			        'gold fact_retention'[employment_status] = "Active"
+			    )
+			RETURN
+			CALCULATE(
+			    AVERAGE('gold employee_performance'[monthly_pulse_score]),
+			    TREATAS(ActiveEmployees, 'gold employee_performance'[employee_key])
+			)
+			```
+		displayFolder: CEO
+		lineageTag: 9f621cb8-cb3a-4ef8-a2f8-564dfb216a50
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Avg_Pulse_Score_Terminated = ```
+			
+			VAR TerminatedEmployees = 
+			    CALCULATETABLE(
+			        VALUES('gold fact_retention'[employee_key]),
+			        'gold fact_retention'[employment_status] = "Terminated"
+			    )
+			RETURN
+			CALCULATE(
+			    AVERAGE('gold employee_performance'[monthly_pulse_score]),
+			    TREATAS(TerminatedEmployees , 'gold employee_performance'[employee_key])
+			)
+			```
+		displayFolder: CEO
+		lineageTag: e2be4dbd-da08-454c-bdaa-e70540903298
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Early_Attrition_Count = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('gold fact_retention'[employee_key]),
+			    'gold fact_retention'[employment_status] <> "Active", 
+			    'gold fact_retention'[total_tenure_months] <= 6 
+			)
+			```
+		formatString: 0
+		displayFolder: CEO
+		lineageTag: 977c024d-b1fd-4f28-8e7f-717d96721d28
+
+	measure Early_Attrition_Rate =
+			
+			DIVIDE(
+			    [Early_Attrition_Count],
+			    DISTINCTCOUNT('gold fact_recruitment'[employee_key]),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CEO
+		lineageTag: 2b2e64ee-61af-4b74-8272-154564a13285
+
+	measure Investment_Decision = ```
+			
+			SWITCH(
+			    TRUE(),
+			    -- قرار الاستثمار: أداء متوازن + نسبة استقالة مقبولة في حدود الأمان للـ Volume الضخم
+			    [Successful_Hire_Score] >= 57.05 && [Early_Attrition_Rate] <= 0.0730, "🟢 Invest",
+			    
+			    -- قرار الوقف الفوري: قنوات تجاوزت حد الخطر في الاستقالات وبأقل أداء
+			    [Early_Attrition_Rate] > 0.0730, "🔴 STOP",
+			    
+			    -- قرار المراقبة: الباقي
+			    "🟡 Monitor"
+			)
+			```
+		displayFolder: CEO
+		lineageTag: 93da9df5-687e-46dc-a759-5dd13bc46c49
+
+	measure Successful_Hire_Score = ```
+			
+			VAR Retention_Rate = 1 - [Early_Attrition_Rate]
+			VAR Performance_Score = [Average_True_LQI] / 100 
+			
+			RETURN
+			IF(
+			    Retention_Rate < 0, 
+			    0, 
+			    (Performance_Score * Retention_Rate) * 100 
+			)
+			```
+		formatString: 0.00
+		displayFolder: CEO
+		lineageTag: e2510dc3-6b59-476d-b050-26f518291353
+
+	measure Attrited_Top_Performers =
+			
+			CALCULATE(
+			    COUNT('gold fact_retention'[employee_key]),
+			    'gold fact_retention'[employment_status] = "Terminated",
+			    'gold fact_retention'[avg_kpi_career] >= 0.85
+			)
+		formatString: 0
+		displayFolder: CEO
+		lineageTag: ae660d16-b477-44ba-905b-77993913534f
+
+	measure LQI_Gap_Percentage =
+			
+			DIVIDE(
+			    [Average_True_LQI] - [Average_LQI],
+			    [Average_LQI]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: CEO
+		lineageTag: 6db53172-b8d7-4866-a138-b56a4457deea
+
+	measure Total_Hires_Count = DISTINCTCOUNT('gold fact_recruitment'[employee_key])
+		formatString: 0
+		displayFolder: CEO
+		lineageTag: 4a7053f7-5d15-46a5-8bd7-68c1ec5933c8
+
+	measure 'LQI Gap' = [Average_LQI] - [Average_True_LQI]
+		displayFolder: TA
+		lineageTag: 4dd3c19c-b19f-4720-acfa-91213a3a70c2
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'LQI Gap Percentage' =
+			
+			DIVIDE(
+			    [Average_LQI] - [Average True LQI],
+			    [Average_LQI]
+			)
+		displayFolder: TA
+		lineageTag: a0b9045c-8dab-4bdf-b1cc-7af4710de771
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Evaluation Inflation' =
+			
+			AVERAGE('gold fact_recruitment'[lqi])
+			-
+			AVERAGE('gold fact_recruitment'[true_lqi])
+		displayFolder: TA
+		lineageTag: 4ef5fea1-e220-4dc5-8dea-bd6d742e3d2b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cost Per Hire' =
+			
+			DIVIDE(
+			    [Total Acquisition Cost],
+			    [Total_Hires_Count]
+			)
+		displayFolder: TA
+		lineageTag: a13f40bb-5c33-4a9c-baee-e1bbfc48ebec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Successful_Hire_Score 2' = ```
+			
+			-- حساب الـ Retention Rate مع إجبار الفلتر يمر من الـ Recruitment لجدول الموظفين
+			VAR Retention_Rate = 
+			    CALCULATE(
+			        1 - [Early_Attrition_Rate],
+			        CROSSFILTER('gold fact_recruitment'[employee_key], 'gold dim_employee'[employee_key], Both)
+			    )
+			
+			-- حساب الـ Performance مع إجبار الفلتر يمر بنفس الطريقة
+			VAR Performance_Score = 
+			    CALCULATE(
+			        [Average_True_LQI] / 100,
+			        CROSSFILTER('gold fact_recruitment'[employee_key], 'gold dim_employee'[employee_key], Both)
+			    )
+			
+			RETURN
+			IF(
+			    Retention_Rate < 0, 
+			    0, 
+			    (Performance_Score * Retention_Rate) * 100 
+			)
+			```
+		displayFolder: TA
+		lineageTag: 94ffc778-7058-48f1-90b6-ab9316af979b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Best Channel Score' =
+			
+			MAXX(
+			    VALUES('gold dim_sourcing'[sourcing_channel]),
+			    [Successful_Hire_Score]
+			)
+		displayFolder: TA
+		lineageTag: f29b02e8-d4fe-4060-ba05-137ef716b295
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Best Channel' =
+			
+			VAR T =
+			TOPN(
+			    1,
+			    ADDCOLUMNS(
+			        VALUES('gold dim_sourcing'[sourcing_channel]),
+			        "Score", [Successful_Hire_Score]
+			    ),
+			    [Score],
+			    DESC
+			)
+			RETURN
+			MAXX(T,'gold dim_sourcing'[sourcing_channel])
+		displayFolder: TA
+		lineageTag: 724003e0-5bcf-47ff-abfb-7580f79e0ca3
+
+	measure 'Offer Rejection Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold fact_recruitment'),
+			        'gold fact_recruitment'[pipeline_status] = "Rejected_Offer"
+			    ),
+			    COUNTROWS('gold fact_recruitment')
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: TA
+		lineageTag: 491213e0-d2ee-4eb5-bfac-c361b0e64be9
+
+	measure 'Hire Success Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold fact_recruitment'),
+			        'gold fact_recruitment'[pipeline_status] = "Hired"
+			    ),
+			    COUNTROWS('gold fact_recruitment')
+			)
+		formatString: 0%;-0%;0%
+		displayFolder: TA
+		lineageTag: 6105bf5f-35e2-4205-8305-a71c1d6c900e
+
+	measure 'Candidate Drop-off Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        COUNTROWS('gold fact_recruitment'),
+			        'gold fact_recruitment'[pipeline_status]
+			            IN {"Withdrawn","No_Show"}
+			    ),
+			    COUNTROWS('gold fact_recruitment')
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: TA
+		lineageTag: 4d04766c-d8ea-45bd-99be-79432e13d730
+
+	measure 'Poor Hire Count' =
+			
+			CALCULATE(
+			    COUNTROWS('gold fact_recruitment'),
+			    'gold fact_recruitment'[true_lqi] < 30
+			)
+		formatString: 0
+		displayFolder: TA
+		lineageTag: 2f14db3c-7106-46fe-95a7-c298b6540e2a
+
+	measure 'Poor Hire Rate' =
+			
+			DIVIDE(
+			    [Poor Hire Count],
+			    [Total_Hires_Count]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: TA
+		lineageTag: 7c14ffbe-d8be-484f-8d08-8c94dcacae08
+
+	measure 'High Potential Hires' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(
+			        'gold fact_recruitment'[employee_key]
+			    ),
+			    'gold fact_recruitment'[potential_score] >= 80
+			)
+		formatString: 0
+		displayFolder: TA
+		lineageTag: 016cefd3-9523-4d22-954e-77bf478a50ee
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Average Time to Hire' =
+			
+			AVERAGE('gold fact_recruitment'[days_to_fill])
+		displayFolder: TA
+		lineageTag: 9a9e11b2-1dfb-4032-9343-07fcf3e7354c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Promotion Success Score' =
+			
+			CALCULATE(
+			    AVERAGE('gold fact_retention'[avg_kpi_career]),
+			    'gold fact_retention'[promotion_count] > 0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: CFO
+		lineageTag: bddd28b4-531b-4744-bd86-7f3d6700a424
+
+	measure 'Avg Skill' =
+			
+			AVERAGE('gold employee_performance'[skill_acquisition_score])
+		displayFolder: COO
+		lineageTag: 25c3bab1-bd3d-418f-a2b5-236d86b37374
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Productivity Score' =
+			
+			AVERAGEX(
+			    'gold employee_performance',
+			    (
+			        'gold employee_performance'[kpi_achievement]
+			        + 'gold employee_performance'[quality_of_work]
+			        + 'gold employee_performance'[skill_acquisition_score]
+			    ) / 3
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: COO
+		lineageTag: b7b89071-ba98-4808-923c-3c9504693800
+
+	measure 'Avg days To Fill' =
+			
+			AVERAGE('gold fact_recruitment'[days_to_fill])
+		formatString: 0
+		displayFolder: COO
+		lineageTag: 771006f1-c8ee-4b86-9946-cfdcdc86cad7
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Attrition Rate' =
+			
+			DIVIDE(
+			    COUNTROWS(
+			        FILTER(
+			            'gold fact_retention',
+			            'gold fact_retention'[employment_status] <> "Active"
+			        )
+			    ),
+			    COUNTROWS('gold fact_retention')
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: COO
+		lineageTag: e33a877d-fe3c-47c3-9ed8-b2e372869465
+
+	measure 'Employees per Manager' =
+			
+			DIVIDE(
+			    DISTINCTCOUNT('gold dim_employee'[employee_key]),
+			    DISTINCTCOUNT('gold dim_employee'[manager_id])
+			)
+		displayFolder: COO
+		lineageTag: e0688ec2-feaa-43a1-9251-51b7f6526030
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Career KPI' =
+			
+			AVERAGE('gold fact_retention'[avg_kpi_career])
+		formatString: 0%;-0%;0%
+		displayFolder: COO
+		lineageTag: 6d3916d8-b9e8-4cec-b61a-82124f8e31e4
+
+	measure 'Department Risk Score' =
+			
+			0.4 * [Average Attrition Risk]
+			+
+			0.3 * (100-[Avg Pulse score])
+			+
+			0.3 * (100-[Productivity Score]*100)
+		displayFolder: COO
+		lineageTag: 0827aac0-e6be-4a0f-bd90-27e09c78cf04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_Investment =
+			
+			SUMX(
+			    'gold fact_recruitment',
+			    RELATED('gold dim_sourcing'[sourcing_cost])
+			) + SUM('gold fact_recruitment'[cost_of_vacancy])
+		displayFolder: CEO
+		lineageTag: 9402fc09-8054-4d01-9958-a0e629d5cbed
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cumulative_Pulse_Growth =
+			
+			TOTALYTD(
+			    AVERAGE('gold employee_performance'[monthly_pulse_score]) / 100,
+			    'gold dim_date'[Date]
+			)
+		displayFolder: CEO
+		lineageTag: 882bca2d-cff7-4b41-915b-ebfb62371e8e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cumulative_KPI_Growth = ```
+			
+			VAR MaxDate = MAX('gold dim_date'[Date])
+			RETURN
+			CALCULATE(
+			    AVERAGEX(
+			        KEEPFILTERS(VALUES('gold dim_date'[month_name])), 
+			        [Avg_kpi_achievement]
+			    ),
+			    FILTER(
+			        ALLSELECTED('gold dim_date'),
+			        'gold dim_date'[Date] <= MaxDate
+			    )
+			) 
+			```
+		displayFolder: CEO
+		lineageTag: 97fac3e3-6ffb-438b-bec6-00d24d988286
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Attrition Count' =
+			
+			CALCULATE(
+			    COUNTROWS('gold fact_retention'),
+			    'gold fact_retention'[employment_status] = "Terminated"
+			)
+		formatString: 0
+		displayFolder: CEO
+		lineageTag: 58b5ad22-4e25-4117-acb5-45dcf3dd5a2d
+
+	measure Avg_KPI_Before_Exit =
+			
+			CALCULATE(
+			    AVERAGE('gold employee_performance'[kpi_achievement]),
+			    TREATAS(
+			        CALCULATETABLE(
+			            VALUES('gold fact_retention'[employee_key]),
+			            'gold fact_retention'[employment_status] = "Terminated"
+			        ),
+			        'gold employee_performance'[employee_key]
+			    )
+			)
+		displayFolder: CEO
+		lineageTag: 07642ec7-8720-4e46-b6a5-060ad1e7b874
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Avg_Pulse_Before_Exit =
+			
+			CALCULATE(
+			    AVERAGE('gold employee_performance'[monthly_pulse_score]),
+			    TREATAS(
+			        CALCULATETABLE(
+			            VALUES('gold fact_retention'[employee_key]),
+			            'gold fact_retention'[employment_status] = "Terminated"
+			        ),
+			        'gold employee_performance'[employee_key]
+			    )
+			)
+		displayFolder: CEO
+		lineageTag: 332b7621-71c8-42e3-a84a-1fc103cd6bef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_Promotions = SUM('gold fact_retention'[promotion_count])
+		formatString: 0
+		displayFolder: HRBP
+		lineageTag: 0458df5a-3add-4819-9306-072d0bd5ac6e
+
+	measure Evaluation_Difference =
+			
+			CALCULATE(
+			    AVERAGEX(
+			        'gold employee_performance',
+			        'gold employee_performance'[kpi_achievement] - 'gold employee_performance'[quality_of_work]
+			    ),
+			    CROSSFILTER('gold dim_employee'[employee_key], 'gold employee_performance'[employee_key], Both)
+			)
+		displayFolder: HRBP
+		lineageTag: 28369a60-a629-4c0f-bb74-326739923bf8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Exit Salary' =
+			
+			CALCULATE(
+			    AVERAGE('gold fact_retention'[final_salary]),
+			    'gold fact_retention'[employment_status] = "Terminated"
+			)
+		displayFolder: HRBP
+		lineageTag: 360b154e-8eed-4e5b-a2f6-cf56b3e51096
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Exit Rate' =
+			
+			DIVIDE(
+			    [Attrition Count],
+			    DISTINCTCOUNT('gold dim_employee'[employee_key])
+			)
+		displayFolder: HRBP
+		lineageTag: e8ff28f9-4766-463d-b7c3-550108fb5f8c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'High Potential Lost' = CALCULATE( DISTINCTCOUNT('gold fact_retention'[employee_key]), 'gold fact_retention'[employment_status]="Terminated", 'gold fact_recruitment'[potential_score] >=80 )
+		formatString: 0
+		displayFolder: HRBP
+		lineageTag: a89d3247-c398-451e-9e4e-c08ece51eb74
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'High Potential Retention %' =
+			
+			DIVIDE(
+			    [High Potential Hires]-[High Potential Lost],
+			    [High Potential Hires]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: HRBP
+		lineageTag: a824fcc6-a19b-4735-aae5-488b6cc27d60
+
+	measure 'Average Promotions' =
+			
+			AVERAGE('gold fact_retention'[promotion_count])
+		displayFolder: HRBP
+		lineageTag: f8381a1c-f495-4352-b496-e54984a610be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Top_Performers_Avg_Salary =
+			
+			CALCULATE(
+			    AVERAGE('gold fact_retention'[final_salary]),
+			    FILTER(
+			        ALL('gold dim_employee'[employee_key]),
+			        [Avg_KPI_Achievement] >= [Top_10_Percent_Threshold]
+			    )
+			)
+		lineageTag: 81bd1fc0-1d59-4e85-a025-da572bc55b84
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Other_Performers_Avg_Salary =
+			
+			CALCULATE(
+			    AVERAGE('gold fact_retention'[final_salary]),
+			    FILTER(
+			        ALL('gold dim_employee'[employee_key]),
+			        [Avg_KPI_Achievement] < [Top_10_Percent_Threshold]
+			    )
+			)
+		lineageTag: a98104cd-0a1e-445d-ab78-57f83f1ad8f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pay_Differential_Percentage =
+			
+			DIVIDE(
+			    [Top_Performers_Avg_Salary] - [Other_Performers_Avg_Salary],
+			    [Other_Performers_Avg_Salary],
+			    0
+			)
+		lineageTag: 709208a7-a5d0-4994-977b-adf3d0a21ef0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Top_10_Percent_Threshold = ```
+			
+			PERCENTILEX.INC(
+			    ALL('gold dim_employee'[employee_key]), 
+			    [Avg_KPI_Achievement], 
+			    0.90
+			)
+			```
+		lineageTag: c3c04f9b-dced-434a-9534-51e5387888f4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Potential' = AVERAGE('gold fact_recruitment'[potential_score]) / 100
+		formatString: 0%;-0%;0%
+		displayFolder: L&D
+		lineageTag: 9e397983-df58-40b1-85bf-e981c401947a
+
+	measure 'Avg Attrition Risk' = AVERAGE('gold fact_retention'[attrition_risk_score])
+		displayFolder: L&D
+		lineageTag: e491d590-0766-4e64-b3a6-7d02d97bd82c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Skill Acquisition' = AVERAGE('gold employee_performance'[skill_acquisition_score])
+		displayFolder: L&D
+		lineageTag: 4dcc713d-418e-4e85-956e-0af9556ca530
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Cumulative_Avg_KPI =
+			
+			IF(
+			    NOT(ISBLANK(AVERAGE('gold employee_performance'[kpi_achievement]))),
+			    CALCULATE(
+			        AVERAGE('gold employee_performance'[kpi_achievement]),
+			        FILTER(
+			            ALLSELECTED('gold dim_date'),
+			            'gold dim_date'[Date] <= MAX('gold dim_date'[Date])
+			        )
+			    )
+			)
+		displayFolder: L&D
+		lineageTag: 8c4f2a99-e6ff-4e14-a789-1e2b225888d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Current Month KPI' = AVERAGE('gold employee_performance'[kpi_achievement])
+		displayFolder: L&D
+		lineageTag: 18077afb-3469-446c-a654-032351916494
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Employee Performance Rank' = ```
+			
+			IF(
+			    ISINSCOPE('gold dim_employee'[employee_key]) && NOT(ISBLANK([Average Career KPI])),
+			    RANKX(
+			        ALLSELECTED('gold dim_employee'[employee_key]), 
+			        [Average Career KPI] , 
+			        , 
+			        DESC
+			    )
+			)
+			```
+		formatString: 0
+		displayFolder: L&D
+		lineageTag: ff7001c5-c5a7-409e-865c-1f1e6e9791b5
+
+	measure 'Is High Potential Underperformer' =
+			
+			VAR CompanyAvgKPI = CALCULATE(AVERAGE('gold employee_performance'[kpi_achievement]), ALLSELECTED('gold dim_employee'))
+			VAR CompanyAvgPotential = CALCULATE(AVERAGE('gold fact_recruitment'[potential_score]), ALLSELECTED('gold dim_employee')) / 100
+			
+			RETURN
+			IF(
+			    [Average Career KPI] < CompanyAvgKPI && [Average Potential] > CompanyAvgPotential,
+			    1,
+			    0
+			)
+		formatString: 0
+		displayFolder: L&D
+		lineageTag: 72869a58-1f63-4d4a-9c9a-2e80e27de1c3
+
+	measure 'Performance Drop %' =
+			
+			IF(
+			    NOT(ISBLANK([Current Month KPI])) && NOT(ISBLANK([Previous Month KPI])),
+			    [Current Month KPI] - [Previous Month KPI]
+			)
+		displayFolder: L&D
+		lineageTag: 66c86905-76f7-43a2-9fd3-a45cac57afe5
+
+	measure 'Previous Month KPI' =
+			
+			CALCULATE(
+			    [Current Month KPI],
+			    DATEADD('gold dim_date'[Date], -1, MONTH)
+			)
+		displayFolder: L&D
+		lineageTag: 1dd4a9ae-18ae-43d2-9412-6db4475071c6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'High Potential Promotion Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT('gold fact_retention'[employee_key]),
+			        'gold fact_retention'[promotion_count] > 0,
+			        'gold fact_recruitment'[potential_score] >= 80
+			    ),
+			    [High Potential Hires]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: TA
+		lineageTag: 83a70fe6-6917-4c74-b824-9b5ae17d8c5b
+
+	measure 'Avg KPI Promoted' =
+			
+			CALCULATE(
+			    AVERAGE('gold fact_retention'[avg_kpi_career]),
+			    'gold fact_retention'[promotion_count] > 0
+			)
+		displayFolder: TA
+		lineageTag: 996f9207-09b5-4b22-8972-4c9d41b6adb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg KPI Non-Promoted' =
+			
+			CALCULATE(
+			    AVERAGE('gold fact_retention'[avg_kpi_career]),
+			    'gold fact_retention'[promotion_count] = 0
+			)
+		displayFolder: TA
+		lineageTag: e7e5a5f8-f221-4de3-a8c9-3a13d2d4e68f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Promoted Retention Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT('gold fact_retention'[employee_key]),
+			        'gold fact_retention'[employment_status] = "Active",
+			        'gold fact_retention'[promotion_count] > 0
+			    ),
+			    CALCULATE(
+			        DISTINCTCOUNT('gold fact_retention'[employee_key]),
+			        'gold fact_retention'[promotion_count] > 0
+			    )
+			)
+		displayFolder: TA
+		lineageTag: 43e24b32-ed25-40ad-aab5-0110a6620710
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'High Potential Attrition Rate' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        DISTINCTCOUNT('gold fact_retention'[employee_key]),
+			        'gold fact_retention'[employment_status] = "Terminated",
+			        'gold fact_recruitment'[potential_score] >= 80
+			    ),
+			    CALCULATE(
+			        DISTINCTCOUNT('gold fact_recruitment'[employee_key]),
+			        'gold fact_recruitment'[potential_score] >= 80
+			    )
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: TA
+		lineageTag: 7e5e7480-452e-4838-ab71-6b1fee05d540
+
+	measure Years_Count =
+			
+			COUNTROWS(
+			    FILTER(
+			        SUMMARIZE(
+			            'gold fact_recruitment',
+			            'gold dim_date'[year]
+			        ),
+			        NOT ISBLANK('gold dim_date'[year])
+			    )
+			)
+		formatString: 0
+		lineageTag: ae55d55c-5c1f-4f34-9b2b-1aa10388a2e6
+
+	measure 'Team Size' =
+			
+			DISTINCTCOUNT('gold dim_employee'[employee_key])
+		formatString: 0
+		displayFolder: COO
+		lineageTag: f69d6309-121e-419c-bc0f-4b6a04abfebf
+
+	measure 'Avg Team Productivity' =
+			
+			AVERAGEX(
+			    VALUES('gold dim_employee'[employee_key]),
+			    [Productivity Score]
+			)
+		displayFolder: COO
+		lineageTag: 7aaa8ee3-804c-40f2-ab58-2165ba2cca34
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Manager Level' =
+			
+			VAR Rate = [Attrition Rate]
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    Rate >= 0.70, "Critical",
+			    Rate >= 0.50, "At Risk",
+			    "Stable"
+			)
+		displayFolder: HRBP
+		lineageTag: b6eab1b1-fa32-4db9-a6fd-3df5b678ff68
+
+	measure 'Manager Filter' =
+			
+			VAR SelectedLevel =
+			    SELECTEDVALUE('Manager Risk Level'[Risk Level])
+			
+			VAR CurrentLevel =
+			    SWITCH(
+			        TRUE(),
+			        [Attrition Rate] >= 0.70, "Critical",
+			        [Attrition Rate] >= 0.50, "At Risk",
+			        "Stable"
+			    )
+			
+			RETURN
+			IF(
+			    ISBLANK(SelectedLevel),
+			    1,
+			    IF(CurrentLevel = SelectedLevel, 1, 0)
+			)
+		formatString: 0
+		displayFolder: HRBP
+		lineageTag: 6484de78-80fd-44b3-9fef-031288a58db2
+
+	measure 'Manager Rank' =
+			
+			RANKX(
+			    ALL('gold dim_employee'[manager_id]),
+			    [Attrition Rate],
+			    ,
+			    DESC,
+			    DENSE
+			)
+		formatString: 0
+		displayFolder: HRBP
+		lineageTag: 83775ba9-6db2-454a-8b36-81c9e986e894
+
+	measure 'Total Managers' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('gold dim_employee'[manager_id]),
+			    ALL('gold dim_employee')
+			)
+		formatString: 0
+		displayFolder: HRBP
+		lineageTag: 57d855a2-1338-4c6d-ab0f-9d558f6c561a
+
+	measure 'Manager Level' =
+			
+			VAR RankNo = [Manager Rank]
+			VAR Total = [Total Managers]
+			
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    RankNo <= Total * 0.25, "Critical",
+			    RankNo <= Total * 0.75, "At Risk",
+			    "Stable"
+			)
+		displayFolder: HRBP
+		lineageTag: 44a03e78-6c53-435f-82af-6109561586b0
+
+	measure 'Manager Filter2' =
+			
+			VAR SelectedLevel =
+			    SELECTEDVALUE('Manager Risk Level'[Risk Level])
+			
+			RETURN
+			IF(
+			    ISBLANK(SelectedLevel),
+			    1,
+			    IF([Manager Level] = SelectedLevel, 1, 0)
+			)
+		formatString: 0
+		displayFolder: HRBP
+		lineageTag: 52a91590-90de-46dc-b41e-b876b4705fdf
+
+	measure 'Attrition Count2' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('gold fact_retention'[employee_key]),
+			    'gold fact_retention'[employment_status] = "Terminated"
+			)
+		formatString: 0
+		displayFolder: HRBP
+		lineageTag: 6b9d6831-61f6-4999-8bcd-f389ad4dac78
+
+	partition Measures_ = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

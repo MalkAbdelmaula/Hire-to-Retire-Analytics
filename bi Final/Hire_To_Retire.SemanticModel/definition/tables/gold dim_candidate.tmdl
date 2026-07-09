@@ -1,0 +1,70 @@
+table 'gold dim_candidate'
+	lineageTag: 486b31fa-129a-4154-ad11-0df684aad336
+
+	column candidate_key
+		dataType: string
+		isKey
+		lineageTag: 55829fdc-3166-433e-8e9d-6aa5b45a3db6
+		summarizeBy: none
+		sourceColumn: candidate_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 52b9c298-02d3-4f3d-88cf-9d3fdacdf151
+		summarizeBy: none
+		sourceColumn: gender
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ethnicity
+		dataType: string
+		lineageTag: cef3ea78-b450-4290-9ed5-9306ec39b105
+		summarizeBy: none
+		sourceColumn: ethnicity
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: 7af1a451-b84f-4fa8-866f-bc3bcc06d84e
+		summarizeBy: none
+		sourceColumn: age_band
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column education_level
+		dataType: string
+		lineageTag: 90ed787f-c72b-45c9-8f55-234445fa98fb
+		summarizeBy: none
+		sourceColumn: education_level
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_candidate' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("HABIBAS-PC\SQLEXPRESS", "Hire_to_retire_DWH"),
+				    gold_dim_candidate = Source{[Schema="gold",Item="dim_candidate"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(gold_dim_candidate,{"meta_created_at"})
+				in
+				    #"Removed Columns"
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

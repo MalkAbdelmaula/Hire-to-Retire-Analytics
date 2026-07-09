@@ -1,0 +1,48 @@
+table bias
+	lineageTag: 92816f0d-0c22-46dc-9156-e34cc82fd645
+
+	column bias
+		lineageTag: 1557443e-9971-4cde-8d2b-7d3ec7e9ace7
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'bias Order'
+
+		relatedColumnDetails
+			groupByColumn: 'bias Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'bias Fields'
+		isHidden
+		lineageTag: c0bcee34-fd01-48c4-8055-e116e6ef66ec
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'bias Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'bias Order'
+		isHidden
+		formatString: 0
+		lineageTag: 001ddec7-ffb5-4697-a623-50405ca39fe5
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bias = calculated
+		mode: import
+		source =
+				{
+				    ("ethnicity", NAMEOF('gold dim_employee'[ethnicity]), 0),
+				    ("gender", NAMEOF('gold dim_employee'[gender]), 1)
+				}
+
+	annotation PBI_Id = 491a6f34f4b94fdca1488f3fd2bf709e
+

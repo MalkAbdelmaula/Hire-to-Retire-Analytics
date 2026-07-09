@@ -1,0 +1,16 @@
+/// Data Limiter to limit the number of rows coming from
+/// fact tables.
+expression LimitDataValve = false meta [IsParameterQuery=true, Type="Logical", IsParameterQueryRequired=true]
+	lineageTag: 8fe76d47-394e-491c-a824-15b442c91e45
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Logical
+
+expression SampleRows = 10000 meta [IsParameterQuery=true, Type="Number", IsParameterQueryRequired=true]
+	lineageTag: a656432d-432c-4ea1-87af-be2496738917
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+

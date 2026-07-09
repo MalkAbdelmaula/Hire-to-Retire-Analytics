@@ -1,0 +1,148 @@
+table 'gold employee_performance'
+	lineageTag: 3de87319-41f3-465f-8ae6-dd3d6fdffb15
+
+	column performance_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 85029d54-1518-4ff7-8eb2-8a4e1741f9f1
+		summarizeBy: sum
+		sourceColumn: performance_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_key
+		dataType: string
+		lineageTag: b01599bd-cdf6-406a-8a3a-77abe640702e
+		summarizeBy: none
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 09c6ee8a-1e5b-4e3b-903b-6f77c58432cb
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a899de81-7a5b-4e97-865e-23f72174b350
+		summarizeBy: none
+		sourceColumn: job_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_quarters
+		dataType: int64
+		formatString: 0
+		lineageTag: 16cf5454-c90a-4eae-b791-05950413163d
+		summarizeBy: sum
+		sourceColumn: tenure_quarters
+
+		annotation SummarizationSetBy = Automatic
+
+	column kpi_achievement
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f4adb9d6-e990-4be5-9e00-7bb5e7815833
+		summarizeBy: average
+		sourceColumn: kpi_achievement
+
+		annotation SummarizationSetBy = User
+
+	column quality_of_work
+		dataType: double
+		lineageTag: 7fa9e16e-38ad-49ef-95d6-aad52d7d6ab7
+		summarizeBy: sum
+		sourceColumn: quality_of_work
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column skill_acquisition_score
+		dataType: double
+		lineageTag: 5fccd5d2-2a53-421a-b3b9-268abce42d29
+		summarizeBy: sum
+		sourceColumn: skill_acquisition_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pulse_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a548f743-6aa1-49b5-a568-20edab604d91
+		summarizeBy: sum
+		sourceColumn: pulse_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_pulse_score
+		dataType: double
+		lineageTag: c4a69068-b5dd-4261-94f1-f249e53d331e
+		summarizeBy: sum
+		sourceColumn: monthly_pulse_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column culture_band
+		dataType: string
+		lineageTag: 7fe14fdb-9944-43a2-9dd7-3fa63dd2534d
+		summarizeBy: none
+		sourceColumn: culture_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column Performance_Stage =
+			
+			SWITCH(
+			    TRUE(),
+			    'gold employee_performance'[tenure_quarters] <= 2, "0-6 Months",
+			    'gold employee_performance'[tenure_quarters] <= 4, "6-12 Months",
+			    'gold employee_performance'[tenure_quarters] <= 8, "1-2 Years",
+			    'gold employee_performance'[tenure_quarters] <= 16, "2-4 Years",
+			    "Above 4 Years"
+			)
+		lineageTag: 7a8ccb0a-3048-4ee9-a317-2d99697c1bc9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold employee_performance' = m
+		mode: import
+		source = ```
+				let
+				    Source = Sql.Database("HABIBAS-PC\SQLEXPRESS", "Hire_to_retire_DWH"),
+				    gold_employee_performance = let
+				    Source = Sql.Database(
+				        "HABIBAS-PC\SQLEXPRESS",
+				        "Hire_to_retire_DWH",
+				        [
+				            Query =
+				                if LimitDataValve then
+				                    "SELECT TOP " & Number.ToText(SampleRows) & " * 
+				                     FROM gold.employee_performance"
+				                else
+				                    "SELECT * 
+				                     FROM gold.employee_performance"
+				        ]
+				    )
+				in
+				    Source,
+				    #"Removed Columns" = Table.RemoveColumns(gold_employee_performance,{"meta_created_at"})
+				in
+				    #"Removed Columns"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

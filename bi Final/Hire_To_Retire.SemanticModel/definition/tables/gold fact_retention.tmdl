@@ -1,0 +1,173 @@
+table 'gold fact_retention'
+	lineageTag: dc0f381e-6a53-43d5-a0f3-6957fc6f539c
+
+	column retention_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c671604b-e630-4905-b290-72175423c9f9
+		summarizeBy: sum
+		sourceColumn: retention_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column employee_key
+		dataType: string
+		lineageTag: c0ea5533-6dcb-43d9-b2aa-7b38b9a10424
+		summarizeBy: none
+		sourceColumn: employee_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b3d0d34-ba19-4fd0-ba4f-df0fc79e186e
+		summarizeBy: none
+		sourceColumn: hire_date_key
+
+		annotation SummarizationSetBy = User
+
+	column termination_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: f35f103a-0502-4201-af2a-824347abba18
+		summarizeBy: none
+		sourceColumn: termination_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column exit_reason_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 69b08f58-5c52-437c-aa1f-34011fb1a5f9
+		summarizeBy: none
+		sourceColumn: exit_reason_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column job_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 898b4acf-3ad3-48ed-96b5-2c915aece52f
+		summarizeBy: none
+		sourceColumn: job_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column employment_status
+		dataType: string
+		lineageTag: ab13aa1a-960a-464f-a111-80dafec9439f
+		summarizeBy: none
+		sourceColumn: employment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_tenure_months
+		dataType: double
+		lineageTag: 80fa4d71-6d20-459e-8be7-7aa4dbbced77
+		summarizeBy: sum
+		sourceColumn: total_tenure_months
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column final_salary
+		dataType: double
+		lineageTag: 83106578-c082-4fbc-b0ab-e792cbf0e7c0
+		summarizeBy: sum
+		sourceColumn: final_salary
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_kpi_career
+		dataType: double
+		lineageTag: 8bb3c634-eda2-4420-93f8-0075ef287dbc
+		summarizeBy: sum
+		sourceColumn: avg_kpi_career
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column promotion_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ec982ab9-3eba-4e28-b587-b0b269d2a4bf
+		summarizeBy: sum
+		sourceColumn: promotion_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column attrition_risk_score
+		dataType: double
+		lineageTag: e4a7952e-932f-4a60-8738-96121d84270b
+		summarizeBy: sum
+		sourceColumn: attrition_risk_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Tenure_Stage_Column =
+			
+			SWITCH(
+			    TRUE(),
+			    'gold fact_retention'[total_tenure_months] <= 6, "0-6 Months",
+			    'gold fact_retention'[total_tenure_months] <= 12, "6-12 Months",
+			    'gold fact_retention'[total_tenure_months] <= 24, "1-2 Years",
+			    'gold fact_retention'[total_tenure_months] <= 48, "2-4 Years",
+			    "Above 4 Years"
+			)
+		lineageTag: 680d7a9c-2858-4227-a09d-aab16c1b666b
+		summarizeBy: none
+		sortByColumn: Tenure_Stage_Sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tenure_Stage_Sort =
+			
+			SWITCH(
+			    TRUE(),
+			    'gold fact_retention'[total_tenure_months] <= 6, 1,
+			    'gold fact_retention'[total_tenure_months] <= 12, 2,
+			    'gold fact_retention'[total_tenure_months] <= 24, 3,
+			    'gold fact_retention'[total_tenure_months] <= 48, 4,
+			    5
+			)
+		formatString: 0
+		lineageTag: 7e7ca7e1-1f4e-42bf-a225-699c7a001fdc
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold fact_retention' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("HABIBAS-PC\SQLEXPRESS", "Hire_to_retire_DWH"),
+				    gold_fact_retention = Sql.Database(
+				            "HABIBAS-PC\SQLEXPRESS",
+				            "Hire_to_retire_DWH",
+				            [
+				                Query =
+				                    if LimitDataValve then
+				                        "SELECT TOP " & Number.ToText(SampleRows) & " *
+				                         FROM gold.fact_retention"
+				                    else
+				                        "SELECT *
+				                         FROM gold.fact_retention"
+				            ]
+				        ),
+				    #"Removed Columns" = Table.RemoveColumns(gold_fact_retention,{"meta_created_at"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

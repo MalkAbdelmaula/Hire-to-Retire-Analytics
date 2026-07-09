@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Hire_To_Retire"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c14e52db-6108-4878-bdf3-044070b95b17"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "c57db28801de157b947f",
+  "position": {
+    "x": 387.14285714285717,
+    "y": 371.42857142857144,
+    "z": 0,
+    "height": 325.71428571428572,
+    "width": 868.57142857142867,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold dim_job"
+                    }
+                  },
+                  "Property": "department"
+                }
+              },
+              "queryRef": "gold dim_job.department",
+              "nativeQueryRef": "department",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures_"
+                    }
+                  },
+                  "Property": "Early_Attrition_Rate"
+                }
+              },
+              "queryRef": "Measures_.Early_Attrition_Rate",
+              "nativeQueryRef": "Early_Attrition_Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures_"
+                    }
+                  },
+                  "Property": "Avg Pulse Score"
+                }
+              },
+              "queryRef": "Measures_.Avg Pulse Score",
+              "nativeQueryRef": "Avg Pulse Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures_"
+                    }
+                  },
+                  "Property": "Average Attrition Risk"
+                }
+              },
+              "queryRef": "Measures_.Average Attrition Risk",
+              "nativeQueryRef": "Average Attrition Risk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures_"
+                    }
+                  },
+                  "Property": "High Potential Attrition Rate"
+                }
+              },
+              "queryRef": "Measures_.High Potential Attrition Rate",
+              "nativeQueryRef": "High Potential Attrition Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures_"
+                    }
+                  },
+                  "Property": "High Potential Promotion Rate"
+                }
+              },
+              "queryRef": "Measures_.High Potential Promotion Rate",
+              "nativeQueryRef": "High Potential Promotion Rate"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Department Talent Metrics'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

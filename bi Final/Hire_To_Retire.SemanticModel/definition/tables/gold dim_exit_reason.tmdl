@@ -1,0 +1,33 @@
+table 'gold dim_exit_reason'
+	lineageTag: d4c7d5bd-8d96-46a3-a869-f882fdca9408
+
+	column exit_reason_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fe6b36da-3c23-4518-9cce-ff72ffda8eda
+		isDefaultLabel
+		summarizeBy: none
+		sourceColumn: exit_reason_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column exit_reason
+		dataType: string
+		lineageTag: 8ff4ca22-c9d6-47d2-83d5-447664935e6e
+		summarizeBy: none
+		sourceColumn: exit_reason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_exit_reason' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("HABIBAS-PC\SQLEXPRESS", "Hire_to_retire_DWH"),
+				    gold_dim_exit_reason = Source{[Schema="gold",Item="dim_exit_reason"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(gold_dim_exit_reason,{"meta_created_at"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

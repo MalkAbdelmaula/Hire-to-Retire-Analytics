@@ -1,0 +1,26 @@
+table 'Manager Risk Level'
+	lineageTag: 925e8d0d-76d1-4ea4-8d6e-7324408ead0a
+
+	column 'Risk Level'
+		lineageTag: e3e7a2ef-4719-4855-a8d7-bce58615bf77
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Risk Level]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Manager Risk Level' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Risk Level", STRING,
+				    {
+				        {"Critical"},
+				        {"At Risk"},
+				        {"Stable"}
+				    }
+				)
+
+	annotation PBI_Id = ba638d63982f4727a31ddd5ba1c36f4b
+

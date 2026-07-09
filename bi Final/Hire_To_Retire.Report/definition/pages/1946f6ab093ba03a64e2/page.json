@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "1946f6ab093ba03a64e2",
+  "displayName": "COO",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "pageBinding": {
+    "name": "5c3bda4dee217817d17f",
+    "type": "Default",
+    "parameters": []
+  }
+}

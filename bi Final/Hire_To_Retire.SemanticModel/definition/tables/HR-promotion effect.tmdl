@@ -1,0 +1,49 @@
+table 'HR-promotion effect'
+	lineageTag: bf3be780-cd8a-4372-b80d-d7b8d17cd77f
+
+	column 'HR-promotion effect'
+		lineageTag: e2fdb77b-3f8c-4193-b21e-e44ed3345bcd
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'HR-promotion effect Order'
+
+		relatedColumnDetails
+			groupByColumn: 'HR-promotion effect Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HR-promotion effect Fields'
+		isHidden
+		lineageTag: b2b41fd2-a567-40d3-8eb1-f03caaddba0c
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'HR-promotion effect Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'HR-promotion effect Order'
+		isHidden
+		formatString: 0
+		lineageTag: 1449606e-9b73-46bf-a072-e9b770b73a1b
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'HR-promotion effect' = calculated
+		mode: import
+		source =
+				{
+				    ("Average Career KPI", NAMEOF('Measures_'[Average Career KPI]), 0),
+				    ("Avg Tenure", NAMEOF('Measures_'[Avg Tenure]), 1),
+				    ("Average Attrition Risk", NAMEOF('Measures_'[Average Attrition Risk]), 2)
+				}
+
+	annotation PBI_Id = b24ee4d8d27947a695d06168dd256cd0
+

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "37bf98db1483988d8619",
+  "displayName": "COO_2",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "14686e82508dbf8bed6e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures_"
+              }
+            },
+            "Property": "Average Promotions"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "01a27d551aa99a89f5a8",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "c00f5efb22ca37e78fbf",
+        "boundFilter": "14686e82508dbf8bed6e",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measures_"
+              }
+            },
+            "Property": "Average Promotions"
+          }
+        }
+      }
+    ]
+  }
+}

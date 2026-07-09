@@ -1,0 +1,104 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "7ba8562ab00612eb8c1b",
+  "position": {
+    "x": 11.428571428571429,
+    "y": 470.00000000000006,
+    "z": 0,
+    "height": 235.71428571428572,
+    "width": 554.28571428571433,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold employee_performance"
+                    }
+                  },
+                  "Property": "Performance_Stage"
+                }
+              },
+              "queryRef": "gold employee_performance.Performance_Stage",
+              "nativeQueryRef": "Performance_Stage",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures_"
+                    }
+                  },
+                  "Property": "Avg_Pulse_Score_Active"
+                }
+              },
+              "queryRef": "Measures_.Avg_Pulse_Score_Active",
+              "nativeQueryRef": "Avg_Pulse_Score_Active"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measures_"
+                    }
+                  },
+                  "Property": "Avg_Pulse_Score_Terminated"
+                }
+              },
+              "queryRef": "Measures_.Avg_Pulse_Score_Terminated",
+              "nativeQueryRef": "Avg_Pulse_Score_Terminated"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measures_"
+                  }
+                },
+                "Property": "Avg_Pulse_Score_Active"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Scalar'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

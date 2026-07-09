@@ -1,0 +1,132 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\hire_to_retire CreateDW.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:hire_to_retire CreateDW.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_BronzeTables.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Hire_To_Retire_BronzeTables.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_GoldLayer.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Hire_To_Retire_GoldLayer.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_Logging.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Hire_To_Retire_Logging.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_StagingLayer.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Hire_To_Retire_StagingLayer.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_SilverLayer.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Hire_To_Retire_SilverLayer.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\test.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:test.sql||{B5A506EB-11BE-4782-9A18-21265C2CA0B4}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Hire_To_Retire_Logging.sql - not connected",
+              "DocumentMoniker": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_Logging.sql",
+              "RelativeDocumentMoniker": "Hire_To_Retire_Logging.sql",
+              "ToolTip": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_Logging.sql - not connected",
+              "RelativeToolTip": "Hire_To_Retire_Logging.sql - not connected",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-05-25T17:58:25.607Z",
+              "EditorCaption": " - not connected"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Hire_To_Retire_GoldLayer.sql - HABIBAS-PC\\SQLEXPRESS.Hire_to_retire_DWH (HABIBAS-PC\\Legion (75))",
+              "DocumentMoniker": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_GoldLayer.sql",
+              "RelativeDocumentMoniker": "Hire_To_Retire_GoldLayer.sql",
+              "ToolTip": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_GoldLayer.sql - HABIBAS-PC\\SQLEXPRESS.Hire_to_retire_DWH (HABIBAS-PC\\Legion (75))",
+              "RelativeToolTip": "Hire_To_Retire_GoldLayer.sql - HABIBAS-PC\\SQLEXPRESS.Hire_to_retire_DWH (HABIBAS-PC\\Legion (75))",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-05-25T17:58:28.431Z",
+              "EditorCaption": " - HABIBAS-PC\\SQLEXPRESS.Hire_to_retire_DWH (HABIBAS-PC\\Legion (75))"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Hire_To_Retire_BronzeTables.sql - not connected",
+              "DocumentMoniker": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_BronzeTables.sql",
+              "RelativeDocumentMoniker": "Hire_To_Retire_BronzeTables.sql",
+              "ToolTip": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_BronzeTables.sql - not connected",
+              "RelativeToolTip": "Hire_To_Retire_BronzeTables.sql - not connected",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-05-25T17:58:31.134Z",
+              "EditorCaption": " - not connected"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "hire_to_retire CreateDW.sql - not connected",
+              "DocumentMoniker": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\hire_to_retire CreateDW.sql",
+              "RelativeDocumentMoniker": "hire_to_retire CreateDW.sql",
+              "ToolTip": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\hire_to_retire CreateDW.sql - not connected",
+              "RelativeToolTip": "hire_to_retire CreateDW.sql - not connected",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-05-25T17:58:33.948Z",
+              "EditorCaption": " - not connected"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Hire_To_Retire_StagingLayer.sql - not connected",
+              "DocumentMoniker": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_StagingLayer.sql",
+              "RelativeDocumentMoniker": "Hire_To_Retire_StagingLayer.sql",
+              "ToolTip": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_StagingLayer.sql - not connected",
+              "RelativeToolTip": "Hire_To_Retire_StagingLayer.sql - not connected",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-05-25T17:58:15.271Z",
+              "EditorCaption": " - not connected"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Hire_To_Retire_SilverLayer.sql - HABIBAS-PC\\SQLEXPRESS.master (HABIBAS-PC\\Legion (56))",
+              "DocumentMoniker": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_SilverLayer.sql",
+              "RelativeDocumentMoniker": "Hire_To_Retire_SilverLayer.sql",
+              "ToolTip": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\Hire_To_Retire_SilverLayer.sql - HABIBAS-PC\\SQLEXPRESS.master (HABIBAS-PC\\Legion (56))",
+              "RelativeToolTip": "Hire_To_Retire_SilverLayer.sql - HABIBAS-PC\\SQLEXPRESS.master (HABIBAS-PC\\Legion (56))",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-05-25T17:58:22.883Z",
+              "EditorCaption": " - HABIBAS-PC\\SQLEXPRESS.master (HABIBAS-PC\\Legion (56))"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "test.sql - HABIBAS-PC\\SQLEXPRESS.Hire_to_retire_DWH (HABIBAS-PC\\Legion (71))",
+              "DocumentMoniker": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\test.sql",
+              "RelativeDocumentMoniker": "test.sql",
+              "ToolTip": "C:\\Users\\Legion\\OneDrive\\Desktop\\Hire_to_RetireSQL\\test.sql - HABIBAS-PC\\SQLEXPRESS.Hire_to_retire_DWH (HABIBAS-PC\\Legion (71))",
+              "RelativeToolTip": "test.sql - HABIBAS-PC\\SQLEXPRESS.Hire_to_retire_DWH (HABIBAS-PC\\Legion (71))",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000826|",
+              "WhenOpened": "2026-05-26T14:46:01.412Z",
+              "EditorCaption": " - HABIBAS-PC\\SQLEXPRESS.Hire_to_retire_DWH (HABIBAS-PC\\Legion (71))"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

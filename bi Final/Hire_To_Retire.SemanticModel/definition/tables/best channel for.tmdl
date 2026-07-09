@@ -1,0 +1,48 @@
+table 'best channel for'
+	lineageTag: 17ab538a-8cd2-4a76-8b82-66dbd2b99290
+
+	column 'best channel for'
+		lineageTag: 2b86e66c-6041-45ec-aa99-c2d87f5c5065
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'best channel for Order'
+
+		relatedColumnDetails
+			groupByColumn: 'best channel for Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'best channel for Fields'
+		isHidden
+		lineageTag: 8a91719f-aef5-45a1-82e0-ab0d364ad00e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'best channel for Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'best channel for Order'
+		isHidden
+		formatString: 0
+		lineageTag: aa54b17f-801f-4728-b75d-32fe2388d05c
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'best channel for' = calculated
+		mode: import
+		source =
+				{
+				    ("department", NAMEOF('gold dim_job'[department]), 0),
+				    ("role", NAMEOF('gold dim_job'[role]), 1)
+				}
+
+	annotation PBI_Id = e6493e4aab7d45b9a98ae2499cf27064
+

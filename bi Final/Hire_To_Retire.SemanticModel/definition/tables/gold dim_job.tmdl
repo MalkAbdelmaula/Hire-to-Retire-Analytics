@@ -1,0 +1,41 @@
+table 'gold dim_job'
+	lineageTag: 82067e8b-da3f-48f9-be87-8d7e94d8316a
+
+	column job_key
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 864a04f3-092a-4b34-97a9-7f8abb5a8ca3
+		summarizeBy: none
+		sourceColumn: job_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: 208d75db-0111-4758-b14d-9c8b48e81d8b
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: 0cc311cd-d702-4d0f-9eda-bd722a18a00c
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold dim_job' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("HABIBAS-PC\SQLEXPRESS", "Hire_to_retire_DWH"),
+				    gold_dim_job = Source{[Schema="gold",Item="dim_job"]}[Data],
+				    #"Removed Columns" = Table.RemoveColumns(gold_dim_job,{"meta_created_at"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

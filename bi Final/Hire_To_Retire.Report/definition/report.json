@@ -1,0 +1,143 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Power_BI_Theme_Generator_-_BIB605410894143402.json",
+      "reportVersionAtImport": {
+        "visual": "2.10.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "back41965285707011224.png",
+          "path": "back41965285707011224.png",
+          "type": "Image"
+        },
+        {
+          "name": "gradient7579028022798941.png",
+          "path": "gradient7579028022798941.png",
+          "type": "Image"
+        },
+        {
+          "name": "home_(1)8192475546599726.png",
+          "path": "home_(1)8192475546599726.png",
+          "type": "Image"
+        },
+        {
+          "name": "next_-_Copy4237668858642847.png",
+          "path": "next_-_Copy4237668858642847.png",
+          "type": "Image"
+        },
+        {
+          "name": "next7525019704488211.png",
+          "path": "next7525019704488211.png",
+          "type": "Image"
+        },
+        {
+          "name": "next8107153225244654.png",
+          "path": "next8107153225244654.png",
+          "type": "Image"
+        },
+        {
+          "name": "photo_2_2026-07-06_01-37-188750684265340221.jpg",
+          "path": "photo_2_2026-07-06_01-37-188750684265340221.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "photo_2026-07-06_01-43-2312259842758073447.jpg",
+          "path": "photo_2026-07-06_01-43-2312259842758073447.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "photo_3_2026-07-06_01-37-188268279300105112.jpg",
+          "path": "photo_3_2026-07-06_01-37-188268279300105112.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "photo_4_2026-07-06_01-37-187950233635799732.jpg",
+          "path": "photo_4_2026-07-06_01-37-187950233635799732.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "photo_5_2026-07-06_01-37-188747176886634445.jpg",
+          "path": "photo_5_2026-07-06_01-37-188747176886634445.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "photo_6_2026-07-06_01-37-1824528906576345022.jpg",
+          "path": "photo_6_2026-07-06_01-37-1824528906576345022.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "Power_BI_Theme_Generator_-_BIB605410894143402.json",
+          "path": "Power_BI_Theme_Generator_-_BIB605410894143402.json",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU05",
+          "path": "BaseThemes/CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  }
+}

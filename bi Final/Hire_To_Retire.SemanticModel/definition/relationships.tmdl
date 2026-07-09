@@ -1,0 +1,50 @@
+relationship AutoDetected_9a1739f7-789a-4a6b-9716-1f9f33997d03
+	fromColumn: 'gold fact_recruitment'.candidate_key
+	toColumn: 'gold dim_candidate'.candidate_key
+
+relationship AutoDetected_9c3b94e8-ab3f-42b0-8c73-79e9e5a3807e
+	fromColumn: 'gold employee_performance'.employee_key
+	toColumn: 'gold dim_employee'.employee_key
+
+relationship AutoDetected_23e61986-bfce-47bd-a6b6-de54f2c82926
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: 'gold fact_recruitment'.employee_key
+	toColumn: 'gold dim_employee'.employee_key
+
+relationship AutoDetected_9283d006-e941-4043-b8d6-f86411b6f459
+	fromColumn: 'gold fact_retention'.employee_key
+	toColumn: 'gold dim_employee'.employee_key
+
+relationship AutoDetected_3745906a-ccf1-4753-b4aa-9809b702181b
+	fromColumn: 'gold fact_recruitment'.sourcing_key
+	toColumn: 'gold dim_sourcing'.sourcing_key
+
+relationship AutoDetected_4134101d-ad37-48e6-bb63-9b1a0710b2d6
+	fromColumn: 'gold employee_performance'.job_key
+	toColumn: 'gold dim_job'.job_key
+
+relationship AutoDetected_0699e7c6-034f-47bb-a4fa-6beaf3b9aba8
+	fromColumn: 'gold fact_recruitment'.job_key
+	toColumn: 'gold dim_job'.job_key
+
+relationship AutoDetected_9908880f-ac07-40bf-863a-5c3a86d07189
+	fromColumn: 'gold fact_retention'.job_key
+	toColumn: 'gold dim_job'.job_key
+
+relationship AutoDetected_da3752b2-a9d2-4fd4-898d-702a1c0a4202
+	fromColumn: 'gold employee_performance'.date_key
+	toColumn: 'gold dim_date'.date_key
+
+relationship AutoDetected_5e453306-d7ad-4bcd-973e-104a077e7041
+	fromColumn: 'gold fact_retention'.exit_reason_key
+	toColumn: 'gold dim_exit_reason'.exit_reason_key
+
+relationship 9ae230eb-325b-b6d4-cea6-0c023c6791f9
+	fromColumn: 'gold fact_recruitment'.vacancy_start_date_key
+	toColumn: 'gold dim_date'.date_key
+
+relationship 069884ea-0513-9756-a2d3-2996b09a59cc
+	fromColumn: 'gold fact_retention'.termination_date_key
+	toColumn: 'gold dim_date'.date_key
+

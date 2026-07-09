@@ -1,0 +1,20 @@
+# ==========================================
+# Hire-to-Retire Data Pipeline .gitignore
+# ==========================================
+
+# 1. Ignore sensitive environment variables / credentials
+.env
+
+# 2. Ignore Python virtual environments
+.venv/
+depi/
+
+# 3. Ignore Python compilation cache
+__pycache__/
+*.pyc
+
+# 4. Ignore Windows system files
+desktop.ini
+
+# 5. Ignore local IDE configuration
+.vscode/
