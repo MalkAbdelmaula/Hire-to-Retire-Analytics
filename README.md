@@ -85,18 +85,18 @@ This approach provides several advantages:
 
 ## 9. Project Structure
 
+```
 Hire-to-Retire-DWH/
-- `orchestrator.py`
-- `sql/` — DDL & view scripts
-- `etl/` — Python ETL scripts
-- `powerbi/` — Power BI project (`.pbip`)
-- `docs/screenshots/`
-  - `workflow.png`
-  - `CFO.png`
-  - `COO.png`
-  - `TA.png`
-  - `StarSchema.png`
-
+├── orchestrator.py
+├── sql/                # DDL & view scripts 
+├── etl/                # Python ETL scripts
+├── powerbi/            # Power BI project (.pbip)
+└── docs/screenshots/ workflow.png
+        ├── CFO.png
+        ├── COO.png
+        ├── TA.png
+        └── StarSchema.png
+```
 ## 10. Technologies Used
 
 SQL Server · Python (pandas, pyodbc, python-dotenv) · Power BI (DAX, star schema) · Excel · Git
@@ -116,7 +116,7 @@ Awarded **1st Place (Best Project)** in the **Digital Egypt Pioneers Initiative 
 5. Run `python orchestrator.py` to execute the full pipeline
 6. Open the Power BI project and refresh the data source
 
-## 13. Dashboard Screenshots (PDF Order)
+## 13. Dashboard 
 
 1. **Hire To retire Analysis**
    ![Hire To retire Analysis](Dashboard_Hire_To_Retire/1.jpg)
