@@ -86,14 +86,16 @@ This approach provides several advantages:
 ## 9. Project Structure
 Hire-to-Retire-DWH/
 ├── orchestrator.py
-├── sql/                # DDL & view scripts
-├── etl/                # Python ETL scripts
-├── powerbi/            # Power BI project (.pbip)
-└── docs/screenshots/ workflow.png
-├── CFO.png
-├── COO.png
-├── TA.png
-└── StarSchema.png
+├── sql/            # DDL & view scripts
+├── etl/            # Python ETL scripts
+├── powerbi/        # Power BI project (.pbip)
+└── docs/
+    └── screenshots/
+        ├── workflow.png
+        ├── CFO.png
+        ├── COO.png
+        ├── TA.png
+        └── StarSchema.png
 
 ## 10. Technologies Used
 
@@ -103,8 +105,7 @@ SQL Server · Python (pandas, pyodbc, python-dotenv) · Power BI (DAX, star sche
 
 Awarded **1st Place (Best Project)** in the **Digital Egypt Pioneers Initiative (DEPI / رواد مصر الرقمية)** — Data Analytics Specialist Track.
 
-- **Team Leader:** Malk Abdelmaula
-- **Team Members:** [أضيفي أسماء باقي التيم هنا]
+- **Team:** Malk Abdelmaula, Habiba Mahmoud, Nada Thabet
 
 ## 12. How to Run
 
