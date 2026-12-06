@@ -86,17 +86,16 @@ This approach provides several advantages:
 ## 9. Project Structure
 
 Hire-to-Retire-DWH/
-├── orchestrator.py
-├── sql/            # DDL & view scripts
-├── etl/            # Python ETL scripts
-├── powerbi/        # Power BI project (.pbip)
-└── docs/
-    └── screenshots/
-        ├── workflow.png
-        ├── CFO.png
-        ├── COO.png
-        ├── TA.png
-        └── StarSchema.png
+- `orchestrator.py`
+- `sql/` — DDL & view scripts
+- `etl/` — Python ETL scripts
+- `powerbi/` — Power BI project (`.pbip`)
+- `docs/screenshots/`
+  - `workflow.png`
+  - `CFO.png`
+  - `COO.png`
+  - `TA.png`
+  - `StarSchema.png`
 
 ## 10. Technologies Used
 
