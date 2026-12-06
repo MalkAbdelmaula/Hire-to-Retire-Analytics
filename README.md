@@ -2,6 +2,7 @@
 
 **Technologies:** SQL Server · Python · Power BI
 
+
 An end-to-end HR analytics project that takes raw Excel data through a SQL Server medallion architecture (Staging → Bronze → Silver → Gold) and visualizes it in a persona-driven Power BI model — covering the full employee lifecycle from recruitment to exit.
 
 ---
@@ -20,15 +21,13 @@ HR data usually lives in disconnected spreadsheets — one for recruitment, one 
 - Are there signs of bias in pay, promotions, or manager effect?
 
 ## 3. Architecture Diagram
-
-```
 Excel Workbooks
-   -> Staging -> Bronze -> Silver -> Gold (Star Schema Views)
-   -> Power BI Semantic Model
-   -> CEO / CFO / COO / TA / HRBP / L&D Dashboards
-```
+-> Staging -> Bronze -> Silver -> Gold (Star Schema Views)
+-> Power BI Semantic Model
+-> CEO / CFO / COO / TA / HRBP / L&D Dashboards
 ![ERD](StarSchema.png)
 ![workflow](workflow.png)
+
 ## 4. Dataset
 
 Source data comes from 5 Excel sheets:
@@ -54,7 +53,7 @@ Source data comes from 5 Excel sheets:
 - **orchestrator.py** — runs the full pipeline in order [Check it here](orchestrator.py)
 - **master_load_staging.py** — Excel → Staging [Check it here](master_load_staging.py)
 - **Load_Bronze.py** — Staging → Bronze [Check it here](Load_Bronze.py)
-- **Load_Silver.py** — Bronze → Silver (cleans & validates)  [Check it here](Load_Silver.py)
+- **Load_Silver.py** — Bronze → Silver (cleans & validates) [Check it here](Load_Silver.py)
 - **run_silver.py / Load_Gold.py / run_gold.py** — deploy the Silver/Gold SQL views [Check them here][run_silver](run_Silver.py) [Load_Gold](Load_Gold.py) [run_gold](run_gold.py)
 - **SQLServerConnection.py / RunSQLScript.py** — shared connection & SQL execution helpers [Check them here][SQLServerConnection](SQLServerConnection.py) [ RunSQLScript]( RunSQLScript.py)
 
@@ -62,7 +61,7 @@ Source data comes from 5 Excel sheets:
 
 - Star schema built on the Gold views (Import mode)
 - ~90 DAX measures organized by persona: CEO, CFO, COO, TA, HRBP, Managers/L&D
-- 16 report pages, grouped by persona
+- 17 report pages, grouped by persona
 - Dynamic slicers (field parameters) for bias, sourcing channel, and promotion-effect views
 
 **Development approach:** 
@@ -76,7 +75,6 @@ This approach provides several advantages:
 - **Early validation** of the data model, relationships, and DAX calculations using representative data.
 - **Easy transition to production**, as disabling the Data Valve loads the full dataset without requiring any changes to the report or data model.
 
-
 ## 8. KPIs & Business Questions
 
 - **Cost per Hire / Total Acquisition Cost** — how much are we spending to hire?
@@ -85,35 +83,28 @@ This approach provides several advantages:
 - **Employee ROI** — are we getting value back for what we invest in people?
 - **Promotion Effectiveness / High-Potential Retention** — are we growing and keeping our best people?
 
-## 9. Dashboard Sample Screenshots 
-
-![Home Page](Home.png)
-![CEO Sample Page](CEO.png)
-![CFO Sample Page](CFO.png)
-![TA Sample Page](TA.png)
-![COO Sample Page](COO.png)
-![HRBP Sample Page](HRBP.png)
-![L&D Sample Page](L&D.png)
-
-
-## 10. Project Structure
-
-```
+## 9. Project Structure
 Hire-to-Retire-DWH/
 ├── orchestrator.py
-├── sql/                # DDL & view scripts 
+├── sql/                # DDL & view scripts
 ├── etl/                # Python ETL scripts
 ├── powerbi/            # Power BI project (.pbip)
 └── docs/screenshots/ workflow.png
-        ├── CFO.png
-        ├── COO.png
-        ├── TA.png
-        └── StarSchema.png
-```
+├── CFO.png
+├── COO.png
+├── TA.png
+└── StarSchema.png
 
-## 11. Technologies Used
+## 10. Technologies Used
 
 SQL Server · Python (pandas, pyodbc, python-dotenv) · Power BI (DAX, star schema) · Excel · Git
+
+## 11. Recognition & Team
+
+Awarded **1st Place (Best Project)** in the **Digital Egypt Pioneers Initiative (DEPI / رواد مصر الرقمية)** — Data Analytics Specialist Track.
+
+- **Team Leader:** Malk Abdelmaula
+- **Team Members:** [أضيفي أسماء باقي التيم هنا]
 
 ## 12. How to Run
 
@@ -123,3 +114,56 @@ SQL Server · Python (pandas, pyodbc, python-dotenv) · Power BI (DAX, star sche
 4. Place your Excel source files in the configured folder
 5. Run `python orchestrator.py` to execute the full pipeline
 6. Open the Power BI project and refresh the data source
+
+## 13. Dashboard Screenshots (PDF Order)
+
+1. **Hire To retire Analysis**
+   ![Hire To retire Analysis](Dashboard_Hire_To_Retire/1.jpg)
+
+2. **Performance overview**
+   ![Performance overview](Dashboard_Hire_To_Retire/2.jpg)
+
+3. **Talent Acquisition Quality & Early Attrition Analytics**
+   ![Talent Acquisition Quality & Early Attrition Analytics](Dashboard_Hire_To_Retire/3.jpg)
+
+4. **Leadership Impact & Strategic Growth ROI**
+   ![Leadership Impact & Strategic Growth ROI](Dashboard_Hire_To_Retire/4.jpg)
+
+5. **Investment & Hiring ROI**
+   ![Investment & Hiring ROI](Dashboard_Hire_To_Retire/5.jpg)
+
+6. **Financial Leakage**
+   ![Financial Leakage](Dashboard_Hire_To_Retire/6.jpg)
+
+7. **Hiring Quality & Recruitment Effectiveness**
+   ![Hiring Quality & Recruitment Effectiveness](Dashboard_Hire_To_Retire/7.jpg)
+
+8. **Talent Growth & Retention**
+   ![Talent Growth & Retention](Dashboard_Hire_To_Retire/8.jpg)
+
+9. **Fairness and Organizational Health**
+   ![Fairness and Organizational Health](Dashboard_Hire_To_Retire/9.jpg)
+
+10. **Workforce Productivity & Operational Performance**
+    ![Workforce Productivity & Operational Performance](Dashboard_Hire_To_Retire/10.jpg)
+
+11. **Operational Health & Team Effectiveness**
+    ![Operational Health & Team Effectiveness](Dashboard_Hire_To_Retire/11.jpg)
+
+12. **Manger Impact & Team Performance**
+    ![Manger Impact & Team Performance](Dashboard_Hire_To_Retire/12.jpg)
+
+13. **Employee Retention & Leadership Impact Analysis**
+    ![Employee Retention & Leadership Impact Analysis](Dashboard_Hire_To_Retire/13.jpg)
+
+14. **Employee Retention & Risk Analysis**
+    ![Employee Retention & Risk Analysis](Dashboard_Hire_To_Retire/14.jpg)
+
+15. **Compensation & Performance**
+    ![Compensation & Performance](Dashboard_Hire_To_Retire/15.jpg)
+
+16. **Skill Acquisition & Attrition Drivers**
+    ![Skill Acquisition & Attrition Drivers](Dashboard_Hire_To_Retire/16.jpg)
+
+17. **Departmental Performance & Talent**
+    ![Departmental Performance & Talent](Dashboard_Hire_To_Retire/17.jpg)
