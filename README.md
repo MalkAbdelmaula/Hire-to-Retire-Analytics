@@ -84,6 +84,7 @@ This approach provides several advantages:
 - **Promotion Effectiveness / High-Potential Retention** — are we growing and keeping our best people?
 
 ## 9. Project Structure
+
 Hire-to-Retire-DWH/
 ├── orchestrator.py
 ├── sql/            # DDL & view scripts
